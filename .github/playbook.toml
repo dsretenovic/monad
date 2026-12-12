@@ -1,4 +1,4 @@
-# Facts about monad for leduftw/playbook. Everything else comes from the playbook.
+# Facts about monad for dsretenovic/playbook. Everything else comes from the playbook.
 name = "monad"
 published = true
 
@@ -36,6 +36,10 @@ install = [
   'pkgshare.install "monad.example.json"',
   'doc.install "LICENSE", "README.md", "THIRD-PARTY-NOTICES.md", "DOTNET-LICENSE.txt", "DOTNET-THIRD-PARTY-NOTICES.txt"',
 ]
+
+# The ID monad was first published under on WinGet.
+[release.winget]
+id = "leduftw.monad"
 
 [release.installer]
 notes = ["Set AUDD_API_TOKEN, then run: monad"]

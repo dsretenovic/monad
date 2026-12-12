@@ -27,12 +27,12 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>monad</ToolCommandName>
     <PackageId>leduftw.monad</PackageId>
-    <Authors>leduftw</Authors>
+    <Authors>Duško Sretenović</Authors>
     <Description>watches what your machine is playing and logs it as a timeline</Description>
     <PackageTags>music-recognition;audio;audd;cli</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/leduftw/monad</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/leduftw/monad</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/dsretenovic/monad</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/dsretenovic/monad</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 

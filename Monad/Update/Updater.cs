@@ -50,9 +50,9 @@ public sealed record class UpdatePlan(
 /// </summary>
 public static class Updater
 {
-    private const string LatestRelease = "https://github.com/leduftw/monad/releases/latest";
-    private const string InstallerSh = "https://github.com/leduftw/monad/releases/latest/download/monad-installer.sh";
-    private const string InstallerPs1 = "https://github.com/leduftw/monad/releases/latest/download/monad-installer.ps1";
+    private const string LatestRelease = "https://github.com/dsretenovic/monad/releases/latest";
+    private const string InstallerSh = "https://github.com/dsretenovic/monad/releases/latest/download/monad-installer.sh";
+    private const string InstallerPs1 = "https://github.com/dsretenovic/monad/releases/latest/download/monad-installer.ps1";
 
     /// <summary>Where a version's WinGet manifest appears once Microsoft has accepted it.</summary>
     private const string WinGetManifests =
@@ -129,7 +129,7 @@ public static class Updater
 
         return channel switch
         {
-            InstallChannel.Homebrew => new("Homebrew", "brew", ["upgrade", "leduftw/tap/monad"], null, Detach: false),
+            InstallChannel.Homebrew => new("Homebrew", "brew", ["upgrade", "dsretenovic/tap/monad"], null, Detach: false),
             InstallChannel.WinGet => new("WinGet", "winget", ["upgrade", "--id", "leduftw.monad"], null, Detach: true),
 
             // The folder holding the store covers a global install and a --tool-path one alike.
@@ -177,7 +177,7 @@ public static class Updater
 
     /// <summary>
     /// The version that GitHub's <c>releases/latest</c> redirect points at, from
-    /// its Location header, such as <c>https://github.com/leduftw/monad/releases/tag/v2.1.0</c>.
+    /// its Location header, such as <c>https://github.com/dsretenovic/monad/releases/tag/v2.1.0</c>.
     /// </summary>
     public static Version? VersionFromLocation(string? location)
     {

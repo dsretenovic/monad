@@ -1,7 +1,7 @@
 # monad
 
-[![CI](https://github.com/leduftw/monad/actions/workflows/playbook.yml/badge.svg)](https://github.com/leduftw/monad/actions/workflows/playbook.yml)
-[![Latest release](https://img.shields.io/github/v/release/leduftw/monad)](https://github.com/leduftw/monad/releases/latest)
+[![CI](https://github.com/dsretenovic/monad/actions/workflows/playbook.yml/badge.svg)](https://github.com/dsretenovic/monad/actions/workflows/playbook.yml)
+[![Latest release](https://img.shields.io/github/v/release/dsretenovic/monad)](https://github.com/dsretenovic/monad/releases/latest)
 
 Watches what your machine is playing and logs it as a timeline.
 
@@ -28,7 +28,7 @@ Xcode.
 ### Homebrew (macOS and Linux)
 
 ```sh
-brew install leduftw/tap/monad
+brew install dsretenovic/tap/monad
 ```
 
 On Linux the formula also installs PulseAudio's `parec` capture client. It works
@@ -49,13 +49,13 @@ installs the latest release.
 macOS or Linux:
 
 ```sh
-curl -fsSL https://github.com/leduftw/monad/releases/latest/download/monad-installer.sh | sh
+curl -fsSL https://github.com/dsretenovic/monad/releases/latest/download/monad-installer.sh | sh
 ```
 
 Windows PowerShell:
 
 ```powershell
-irm https://github.com/leduftw/monad/releases/latest/download/monad-installer.ps1 | iex
+irm https://github.com/dsretenovic/monad/releases/latest/download/monad-installer.ps1 | iex
 ```
 
 Both installers detect the machine architecture, download the latest GitHub
@@ -101,7 +101,7 @@ monad update                        # or: monad upgrade
 ```
 
 `monad update` checks for a newer release and installs it the same way Monad
-was installed: `brew upgrade leduftw/tap/monad` for Homebrew,
+was installed: `brew upgrade dsretenovic/tap/monad` for Homebrew,
 `winget upgrade --id leduftw.monad` for WinGet, `dotnet tool update` for
 NuGet, wherever the tool was installed, and the direct installer again, into
 the same folder, for everything else. A new version reaches WinGet only after
@@ -109,7 +109,7 @@ Microsoft's review, and NuGet once it has checked and indexed the packages, so
 until then `monad update` says the release isn't there yet. A build from source
 isn't updated this way, and neither is a local .NET tool, whose tool manifest
 pins its version. All six platform archives are also available from the
-[latest GitHub Release](https://github.com/leduftw/monad/releases/latest).
+[latest GitHub Release](https://github.com/dsretenovic/monad/releases/latest).
 
 ## How it works
 
@@ -175,7 +175,7 @@ of installing an incompatible binary; building from source remains available.
 ## Build from source
 
 ```bash
-git clone https://github.com/leduftw/monad.git
+git clone https://github.com/dsretenovic/monad.git
 cd monad
 
 dotnet build
@@ -357,7 +357,7 @@ $env:MONAD_TEST_WASAPI = "1"
 dotnet test --filter "FullyQualifiedName~WasapiLoopbackIntegrationTests"
 ```
 
-Releases follow [leduftw/playbook](https://github.com/leduftw/playbook): a release
+Releases follow [dsretenovic/playbook](https://github.com/dsretenovic/playbook): a release
 PR builds and smoke-tests every archive, and merging it publishes the release and
 updates Homebrew, WinGet, the installers and NuGet. monad's specifics live in
 [`.github/playbook.toml`](.github/playbook.toml).
