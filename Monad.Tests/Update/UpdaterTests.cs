@@ -155,7 +155,7 @@ public sealed class UpdaterTests
         UpdatePlan homebrew = Updater.PlanFor(InstallChannel.Homebrew, "/opt/homebrew/Cellar/monad/2.0.2/bin/monad", windows: false)!;
         UpdatePlan winget = Updater.PlanFor(InstallChannel.WinGet, @"C:\x\Microsoft\WinGet\Packages\p\monad.exe", windows: true)!;
 
-        $"{homebrew.Program} {string.Join(' ', homebrew.Arguments)}".Should().Be("brew upgrade leduftw/tap/monad");
+        $"{homebrew.Program} {string.Join(' ', homebrew.Arguments)}".Should().Be("brew upgrade dsretenovic/tap/monad");
         homebrew.Detach.Should().BeFalse();
         $"{winget.Program} {string.Join(' ', winget.Arguments)}".Should().Be("winget upgrade --id leduftw.monad");
         winget.Detach.Should().BeTrue("Windows can't replace the running monad.exe");
@@ -220,9 +220,9 @@ public sealed class UpdaterTests
     [Fact]
     public void VersionFromLocation_ReadsGitHubsRedirect()
     {
-        Updater.VersionFromLocation("https://github.com/leduftw/monad/releases/tag/v2.1.0")
+        Updater.VersionFromLocation("https://github.com/dsretenovic/monad/releases/tag/v2.1.0")
             .Should().Be(new Version(2, 1, 0));
-        Updater.VersionFromLocation("https://github.com/leduftw/monad/releases").Should().BeNull();
+        Updater.VersionFromLocation("https://github.com/dsretenovic/monad/releases").Should().BeNull();
         Updater.VersionFromLocation(null).Should().BeNull();
     }
 
@@ -317,7 +317,7 @@ public sealed class UpdaterTests
         code.Should().Be(0);
         output.ToString().Should().Contain("2.0.2 is the latest version");
         error.ToString().Should().BeEmpty();
-        handler.Requests.Should().Equal("https://github.com/leduftw/monad/releases/latest");
+        handler.Requests.Should().Equal("https://github.com/dsretenovic/monad/releases/latest");
         handler.HadAuthorization.Should().BeFalse();
     }
 
@@ -374,7 +374,7 @@ public sealed class UpdaterTests
         output.ToString().Should().Contain("2.1.0 is out, but not on NuGet yet");
         error.ToString().Should().BeEmpty();
         handler.Requests.Should().Equal(
-            "https://github.com/leduftw/monad/releases/latest",
+            "https://github.com/dsretenovic/monad/releases/latest",
             "https://api.nuget.org/v3-flatcontainer/leduftw.monad/index.json");
     }
 
@@ -429,7 +429,7 @@ public sealed class UpdaterTests
 
     private static HttpResponseMessage RedirectTo(string version) => new(HttpStatusCode.Redirect)
     {
-        Headers = { Location = new Uri($"https://github.com/leduftw/monad/releases/tag/v{version}") },
+        Headers = { Location = new Uri($"https://github.com/dsretenovic/monad/releases/tag/v{version}") },
     };
 
     private sealed class UpdateHttpHandler(Func<HttpRequestMessage, HttpResponseMessage> respond) : HttpMessageHandler
