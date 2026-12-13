@@ -56,25 +56,25 @@ public static class Updater
 
     /// <summary>Where a version's WinGet manifest appears once Microsoft has accepted it.</summary>
     private const string WinGetManifests =
-        "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/l/leduftw/monad";
+        "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/d/dsretenovic/monad";
 
     /// <summary>
     /// The folder WinGet keeps monad in, for one user, for the whole machine or
     /// under a root set in its settings. Those roots can be anywhere.
     /// </summary>
-    private const string WinGetFolder = "/leduftw.monad_Microsoft.Winget.Source_8wekyb3d8bbwe/";
+    private const string WinGetFolder = "/dsretenovic.monad_Microsoft.Winget.Source_8wekyb3d8bbwe/";
 
     /// <summary>Where <c>dotnet tool install</c> keeps monad, inside the folder it installs into.</summary>
-    private const string NuGetStore = "/.store/leduftw.monad/";
+    private const string NuGetStore = "/.store/dsretenovic.monad/";
 
     /// <summary>
     /// A local tool runs straight from NuGet's package folder, inside the package
-    /// for its platform: <c>leduftw.monad.&lt;runtime&gt;/&lt;version&gt;/tools/any/&lt;runtime&gt;/</c>.
+    /// for its platform: <c>dsretenovic.monad.&lt;runtime&gt;/&lt;version&gt;/tools/any/&lt;runtime&gt;/</c>.
     /// </summary>
-    private const string NuGetPlatformPackage = "/leduftw.monad.";
+    private const string NuGetPlatformPackage = "/dsretenovic.monad.";
 
     /// <summary>Every version of monad on NuGet, once NuGet has checked and indexed it.</summary>
-    private const string NuGetVersions = "https://api.nuget.org/v3-flatcontainer/leduftw.monad/index.json";
+    private const string NuGetVersions = "https://api.nuget.org/v3-flatcontainer/dsretenovic.monad/index.json";
 
     private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(10);
 
@@ -130,13 +130,13 @@ public static class Updater
         return channel switch
         {
             InstallChannel.Homebrew => new("Homebrew", "brew", ["upgrade", "dsretenovic/tap/monad"], null, Detach: false),
-            InstallChannel.WinGet => new("WinGet", "winget", ["upgrade", "--id", "leduftw.monad"], null, Detach: true),
+            InstallChannel.WinGet => new("WinGet", "winget", ["upgrade", "--id", "dsretenovic.monad"], null, Detach: true),
 
             // The folder holding the store covers a global install and a --tool-path one alike.
             InstallChannel.NuGet when ToolPath(executable) is { } toolPath => new(
                 "NuGet",
                 "dotnet",
-                ["tool", "update", "--tool-path", toolPath, "leduftw.monad"],
+                ["tool", "update", "--tool-path", toolPath, "dsretenovic.monad"],
                 null,
                 Detach: windows),
 
@@ -278,7 +278,7 @@ public static class Updater
         if (channel == InstallChannel.LocalTool)
         {
             throw new UpdateException(
-                $"{executable} is a local .NET tool; update it with `dotnet tool update leduftw.monad` beside its tool manifest.");
+                $"{executable} is a local .NET tool; update it with `dotnet tool update dsretenovic.monad` beside its tool manifest.");
         }
 
         UpdatePlan plan = PlanFor(channel, executable, OperatingSystem.IsWindows())
@@ -397,7 +397,7 @@ public static class Updater
         try
         {
             using HttpResponseMessage response = await http
-                .GetAsync(new Uri($"{WinGetManifests}/{version}/leduftw.monad.yaml"), cancellationToken)
+                .GetAsync(new Uri($"{WinGetManifests}/{version}/dsretenovic.monad.yaml"), cancellationToken)
                 .ConfigureAwait(false);
 
             return response.StatusCode switch

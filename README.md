@@ -37,12 +37,16 @@ with PulseAudio and with PipeWire's PulseAudio compatibility layer.
 ### WinGet (Windows)
 
 ```powershell
-winget install leduftw.monad
+winget install dsretenovic.monad
 ```
 
 Each release is submitted to Microsoft's moderated WinGet repository, so a new
 version can take a while to appear there. The PowerShell installer below always
 installs the latest release.
+
+On WinGet, monad moved from `leduftw.monad` to `dsretenovic.monad` with version
+2.2.5, and the old ID gets no new versions. To move an install, run
+`winget uninstall leduftw.monad`, then `winget install dsretenovic.monad`.
 
 ### Direct installer
 
@@ -70,7 +74,7 @@ Release for inspection and reproducible use.
 ### NuGet (.NET tool)
 
 ```sh
-dotnet tool install -g leduftw.monad
+dotnet tool install -g dsretenovic.monad
 ```
 
 This needs the .NET 10 SDK or newer to install, but nothing from .NET to run:
@@ -78,6 +82,11 @@ each platform gets the same self-contained binary as its release archive, and
 macOS also gets the capture helper. Global tools live in `~/.dotnet/tools`
 (`%USERPROFILE%\.dotnet\tools` on Windows), which has to be on `PATH`. A new
 release usually reaches NuGet a few minutes after it's published.
+
+On NuGet, monad moved from `leduftw.monad` to `dsretenovic.monad` with version
+2.2.5, and the old ID gets no new versions. Both install the `monad` command, so
+remove the old one first: `dotnet tool uninstall -g leduftw.monad`, then
+`dotnet tool install -g dsretenovic.monad`.
 
 ### Start monitoring
 
@@ -102,7 +111,7 @@ monad update                        # or: monad upgrade
 
 `monad update` checks for a newer release and installs it the same way Monad
 was installed: `brew upgrade dsretenovic/tap/monad` for Homebrew,
-`winget upgrade --id leduftw.monad` for WinGet, `dotnet tool update` for
+`winget upgrade --id dsretenovic.monad` for WinGet, `dotnet tool update` for
 NuGet, wherever the tool was installed, and the direct installer again, into
 the same folder, for everything else. A new version reaches WinGet only after
 Microsoft's review, and NuGet once it has checked and indexed the packages, so

@@ -18,9 +18,13 @@ version-output = "monad {version}"
 # Process taps need macOS 14.2.
 macos-minimum = "14.2"
 apt = ["pulseaudio-utils"]
-channels = ["homebrew", "winget", "installers", "nuget"]
+# WinGet is out until Microsoft accepts dsretenovic.monad, the ID monad moved to
+# from leduftw.monad. A new ID's first version is a manual submission, and a
+# release can't pass its checks before that. Then put "winget" back after
+# "homebrew"; the next release updates it.
+channels = ["homebrew", "installers", "nuget"]
 # On NuGet the Monad ID belongs to someone else.
-package-id = "leduftw.monad"
+package-id = "dsretenovic.monad"
 macos-publish-properties = ["-p:RequireAudioTapSidecar=true", "-p:SkipAudioTapSidecar=false"]
 other-publish-properties = ["-p:SkipAudioTapSidecar=true"]
 
@@ -36,10 +40,6 @@ install = [
   'pkgshare.install "monad.example.json"',
   'doc.install "LICENSE", "README.md", "THIRD-PARTY-NOTICES.md", "DOTNET-LICENSE.txt", "DOTNET-THIRD-PARTY-NOTICES.txt"',
 ]
-
-# The ID monad was first published under on WinGet.
-[release.winget]
-id = "leduftw.monad"
 
 [release.installer]
 notes = ["Set AUDD_API_TOKEN, then run: monad"]
