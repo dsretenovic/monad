@@ -44,8 +44,8 @@ Each release is submitted to Microsoft's moderated WinGet repository, so a new
 version can take a while to appear there. The PowerShell installer below always
 installs the latest release.
 
-On WinGet, monad moved from `leduftw.monad` to `dsretenovic.monad` with version
-2.2.5, and the old ID gets no new versions. To move an install, run
+On WinGet, monad's ID changed from `leduftw.monad` to `dsretenovic.monad`, and
+the old ID gets no versions after 2.2.4. To move an install, run
 `winget uninstall leduftw.monad`, then `winget install dsretenovic.monad`.
 
 ### Direct installer
@@ -83,8 +83,8 @@ macOS also gets the capture helper. Global tools live in `~/.dotnet/tools`
 (`%USERPROFILE%\.dotnet\tools` on Windows), which has to be on `PATH`. A new
 release usually reaches NuGet a few minutes after it's published.
 
-On NuGet, monad moved from `leduftw.monad` to `dsretenovic.monad` with version
-2.2.5, and the old ID gets no new versions. Both install the `monad` command, so
+On NuGet, monad's ID changed from `leduftw.monad` to `dsretenovic.monad`, and
+the old ID gets no versions after 2.2.4. Both install the `monad` command, so
 remove the old one first: `dotnet tool uninstall -g leduftw.monad`, then
 `dotnet tool install -g dsretenovic.monad`.
 
