@@ -20,8 +20,9 @@ macos-minimum = "14.2"
 apt = ["pulseaudio-utils"]
 # WinGet is out until Microsoft accepts dsretenovic.monad, the ID monad moved to
 # from leduftw.monad. A new ID's first version is a manual submission, and a
-# release can't pass its checks before that. Then put "winget" back after
-# "homebrew"; the next release updates it.
+# release can't pass its checks before that.
+# Then put "winget" back after "homebrew", and if a release newer than the
+# version Microsoft accepted is out, run: gh workflow run playbook.yml --ref main
 channels = ["homebrew", "installers", "nuget"]
 # On NuGet the Monad ID belongs to someone else.
 package-id = "dsretenovic.monad"
