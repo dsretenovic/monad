@@ -18,10 +18,11 @@ version-output = "monad {version}"
 # Process taps need macOS 14.2.
 macos-minimum = "14.2"
 apt = ["pulseaudio-utils"]
-# WinGet is out until Microsoft accepts dsretenovic.monad, the ID monad moved to
-# from leduftw.monad, in microsoft/winget-pkgs#505596. A release can't pass its
-# checks before the new ID exists. Then put "winget" back after "homebrew" and
-# run: gh workflow run playbook.yml --ref main
+# WinGet is out until Microsoft accepts dsretenovic.monad 2.2.5, the ID monad
+# moved to from leduftw.monad, in microsoft/winget-pkgs#505596. A release can't
+# pass its checks before the new ID exists. Then put "winget" back after
+# "homebrew", and if a release newer than 2.2.5 is out by then, run:
+# gh workflow run playbook.yml --ref main
 channels = ["homebrew", "installers", "nuget"]
 # On NuGet the Monad ID belongs to someone else.
 package-id = "dsretenovic.monad"
