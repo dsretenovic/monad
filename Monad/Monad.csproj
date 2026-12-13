@@ -19,14 +19,14 @@
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
 
-  <!-- NuGet: `dotnet tool install -g leduftw.monad`, since the Monad ID belongs
+  <!-- NuGet: `dotnet tool install -g dsretenovic.monad`, since the Monad ID belongs
        to someone else. With RuntimeIdentifiers set, the pack makes one package
        per platform, each holding the self-contained binary a release archive
        holds (and the helper on macOS), plus a small package that names them. -->
   <PropertyGroup>
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>monad</ToolCommandName>
-    <PackageId>leduftw.monad</PackageId>
+    <PackageId>dsretenovic.monad</PackageId>
     <Authors>Duško Sretenović</Authors>
     <Description>watches what your machine is playing and logs it as a timeline</Description>
     <PackageTags>music-recognition;audio;audd;cli</PackageTags>

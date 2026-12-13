@@ -17,7 +17,7 @@ namespace Monad.Tests.Update;
 
 public sealed class UpdaterTests
 {
-    private const string WinGetFolder = "leduftw.monad_Microsoft.Winget.Source_8wekyb3d8bbwe";
+    private const string WinGetFolder = "dsretenovic.monad_Microsoft.Winget.Source_8wekyb3d8bbwe";
 
     // --- Channels ---
 
@@ -51,9 +51,9 @@ public sealed class UpdaterTests
     }
 
     [Theory]
-    [InlineData("/Users/me/.dotnet/tools/.store/leduftw.monad/2.2.0/leduftw.monad.osx-arm64/2.2.0/tools/any/osx-arm64/monad")]
-    [InlineData("/opt/tools/.store/leduftw.monad/2.2.0/leduftw.monad.linux-x64/2.2.0/tools/any/linux-x64/monad")]
-    [InlineData(@"C:\Users\me\.dotnet\tools\.store\leduftw.monad\2.2.0\leduftw.monad.win-x64\2.2.0\tools\any\win-x64\monad.exe")]
+    [InlineData("/Users/me/.dotnet/tools/.store/dsretenovic.monad/2.2.0/dsretenovic.monad.osx-arm64/2.2.0/tools/any/osx-arm64/monad")]
+    [InlineData("/opt/tools/.store/dsretenovic.monad/2.2.0/dsretenovic.monad.linux-x64/2.2.0/tools/any/linux-x64/monad")]
+    [InlineData(@"C:\Users\me\.dotnet\tools\.store\dsretenovic.monad\2.2.0\dsretenovic.monad.win-x64\2.2.0\tools\any\win-x64\monad.exe")]
     public void ChannelOf_NuGetKeepsMonadInTheToolStore(string path)
     {
         Updater.ChannelOf(path).Should().Be(InstallChannel.NuGet);
@@ -69,8 +69,8 @@ public sealed class UpdaterTests
     }
 
     [Theory]
-    [InlineData("/Users/me/.nuget/packages/leduftw.monad.osx-arm64/2.2.0/tools/any/osx-arm64/monad")]
-    [InlineData(@"C:\Users\me\.nuget\packages\leduftw.monad.win-x64\2.2.0\tools\any\win-x64\monad.exe")]
+    [InlineData("/Users/me/.nuget/packages/dsretenovic.monad.osx-arm64/2.2.0/tools/any/osx-arm64/monad")]
+    [InlineData(@"C:\Users\me\.nuget\packages\dsretenovic.monad.win-x64\2.2.0\tools\any\win-x64\monad.exe")]
     public void ChannelOf_RecognisesALocalToolInNuGetsPackageFolder(string path)
     {
         // Not the installer's: running it into NuGet's package folder would corrupt that package.
@@ -157,7 +157,7 @@ public sealed class UpdaterTests
 
         $"{homebrew.Program} {string.Join(' ', homebrew.Arguments)}".Should().Be("brew upgrade dsretenovic/tap/monad");
         homebrew.Detach.Should().BeFalse();
-        $"{winget.Program} {string.Join(' ', winget.Arguments)}".Should().Be("winget upgrade --id leduftw.monad");
+        $"{winget.Program} {string.Join(' ', winget.Arguments)}".Should().Be("winget upgrade --id dsretenovic.monad");
         winget.Detach.Should().BeTrue("Windows can't replace the running monad.exe");
         Updater.PlanFor(InstallChannel.LocalBuild, "/x/bin/Debug/net10.0/monad", windows: false).Should().BeNull();
     }
@@ -166,8 +166,8 @@ public sealed class UpdaterTests
     public void PlanFor_NuGetUpdatesTheToolInTheFolderHoldingItsStore()
     {
         // Arrange — a global install and one into a folder of the user's choosing
-        string global = "/Users/me/.dotnet/tools/.store/leduftw.monad/2.2.0/leduftw.monad.osx-arm64/2.2.0/tools/any/osx-arm64/monad";
-        string folder = @"D:\tools\.store\leduftw.monad\2.2.0\leduftw.monad.win-x64\2.2.0\tools\any\win-x64\monad.exe";
+        string global = "/Users/me/.dotnet/tools/.store/dsretenovic.monad/2.2.0/dsretenovic.monad.osx-arm64/2.2.0/tools/any/osx-arm64/monad";
+        string folder = @"D:\tools\.store\dsretenovic.monad\2.2.0\dsretenovic.monad.win-x64\2.2.0\tools\any\win-x64\monad.exe";
 
         // Act
         UpdatePlan unix = Updater.PlanFor(InstallChannel.NuGet, global, windows: false)!;
@@ -175,22 +175,22 @@ public sealed class UpdaterTests
 
         // Assert
         $"{unix.Program} {string.Join(' ', unix.Arguments)}".Should()
-            .Be("dotnet tool update --tool-path /Users/me/.dotnet/tools leduftw.monad");
+            .Be("dotnet tool update --tool-path /Users/me/.dotnet/tools dsretenovic.monad");
         unix.Detach.Should().BeFalse();
-        windows.Arguments.Should().Equal("tool", "update", "--tool-path", @"D:\tools", "leduftw.monad");
+        windows.Arguments.Should().Equal("tool", "update", "--tool-path", @"D:\tools", "dsretenovic.monad");
         windows.Detach.Should().BeTrue("Windows can't replace the running monad.exe");
         Updater.PlanFor(InstallChannel.NuGet, "/usr/local/bin/monad", windows: false).Should().BeNull();
     }
 
     [Theory]
-    [InlineData("/.store/leduftw.monad/2.2.0/tools/any/osx-arm64/monad", "/", false)]
-    [InlineData(@"D:\.store\leduftw.monad\2.2.0\tools\any\win-x64\monad.exe", @"D:\", true)]
-    [InlineData("D:/.store/leduftw.monad/2.2.0/tools/any/win-x64/monad.exe", "D:/", true)]
+    [InlineData("/.store/dsretenovic.monad/2.2.0/tools/any/osx-arm64/monad", "/", false)]
+    [InlineData(@"D:\.store\dsretenovic.monad\2.2.0\tools\any\win-x64\monad.exe", @"D:\", true)]
+    [InlineData("D:/.store/dsretenovic.monad/2.2.0/tools/any/win-x64/monad.exe", "D:/", true)]
     public void PlanFor_NuGetAtFileSystemRoot_PreservesRoot(string executable, string folder, bool windows)
     {
         UpdatePlan plan = Updater.PlanFor(InstallChannel.NuGet, executable, windows)!;
 
-        plan.Arguments.Should().Equal("tool", "update", "--tool-path", folder, "leduftw.monad");
+        plan.Arguments.Should().Equal("tool", "update", "--tool-path", folder, "dsretenovic.monad");
         plan.Detach.Should().Be(windows);
     }
 
@@ -342,7 +342,7 @@ public sealed class UpdaterTests
     [Fact]
     public async Task RunAsync_ForALocalTool_RefusesBeforeAnyRequest()
     {
-        using Installation installed = new(".nuget", "packages", "leduftw.monad.osx-arm64", "2.0.2", "tools", "any", "osx-arm64");
+        using Installation installed = new(".nuget", "packages", "dsretenovic.monad.osx-arm64", "2.0.2", "tools", "any", "osx-arm64");
         using UpdateHttpHandler handler = new(_ => RedirectTo("2.1.0"));
         using HttpClient http = new(handler);
         using StringWriter output = new();
@@ -352,7 +352,7 @@ public sealed class UpdaterTests
 
         code.Should().Be(1);
         output.ToString().Should().BeEmpty();
-        error.ToString().Should().Contain("is a local .NET tool").And.Contain("dotnet tool update leduftw.monad");
+        error.ToString().Should().Contain("is a local .NET tool").And.Contain("dotnet tool update dsretenovic.monad");
         handler.Requests.Should().BeEmpty();
     }
 
@@ -375,7 +375,7 @@ public sealed class UpdaterTests
         error.ToString().Should().BeEmpty();
         handler.Requests.Should().Equal(
             "https://github.com/dsretenovic/monad/releases/latest",
-            "https://api.nuget.org/v3-flatcontainer/leduftw.monad/index.json");
+            "https://api.nuget.org/v3-flatcontainer/dsretenovic.monad/index.json");
     }
 
     [Theory]
@@ -425,7 +425,7 @@ public sealed class UpdaterTests
 
     /// <summary>Where <c>dotnet tool install</c> puts monad on macOS, below the folder it installs into.</summary>
     private static readonly string[] NuGetStore =
-        [".store", "leduftw.monad", "2.0.2", "leduftw.monad.osx-arm64", "2.0.2", "tools", "any", "osx-arm64"];
+        [".store", "dsretenovic.monad", "2.0.2", "dsretenovic.monad.osx-arm64", "2.0.2", "tools", "any", "osx-arm64"];
 
     private static HttpResponseMessage RedirectTo(string version) => new(HttpStatusCode.Redirect)
     {
